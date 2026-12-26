@@ -1,6 +1,6 @@
 # Word Forest
 
-A word-battle game in English and Russian. Test version 0.4.2
+A word-battle game in English and Russian. Test version 0.4.3
 
 **Play:** https://lbtshimakoda.github.io/word-forest-play/
 
