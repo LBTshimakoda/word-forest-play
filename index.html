@@ -61,7 +61,7 @@
         streamingAssetsUrl: "StreamingAssets",
         companyName: "shimakoda",
         productName: "Word Forest",
-        productVersion: "0.6.1",
+        productVersion: "0.6.2",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
@@ -104,8 +104,28 @@
 
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
+        // Word Forest: never larger than the browser window. In a narrow, tall window
+        // the game fills it and switches to its portrait layout, as on a phone.
+        var fitToWindow = function() {
+          if (document.fullscreenElement) return;   // Unity sizes the canvas there
+          var roomX = window.innerWidth;
+          var roomY = window.innerHeight - document.querySelector("#unity-footer").offsetHeight;
+          var width = 960, height = 600;
+          if (roomX < width && roomY > roomX * 1.15) {
+            width = roomX;
+            height = Math.min(roomY, roomX * 2);
+          } else {
+            var scale = Math.min(1, roomX / width, roomY / height);
+            width = Math.floor(width * scale);
+            height = Math.floor(height * scale);
+          }
+          canvas.style.width = width + "px";
+          canvas.style.height = height + "px";
+        };
+        fitToWindow();
+        window.addEventListener("resize", fitToWindow);
+        // After Unity has put the canvas back to its size from before full screen.
+        document.addEventListener("fullscreenchange", function() { setTimeout(fitToWindow); });
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
